@@ -592,7 +592,9 @@ namespace nvrhi::vulkan
         if (performUpdate)
         {
             assert(as->allowUpdate);
-            assert(as->instances.size() == numInstances);
+            // buildTopLevelAccelStructFromBuffer clears the CPU copy of the instances (it never has one), so an update through
+            // the buffer arrives here with an empty list
+            assert(as->instances.empty() || as->instances.size() == numInstances);
         }
 
         auto geometry = vk::AccelerationStructureGeometryKHR()
